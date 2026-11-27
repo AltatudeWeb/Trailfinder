@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="./style.css?v=3">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="./competition.js?v=2"></script>
-  <script defer src="./app.js?v=3"></script>
+  <script defer src="./competition.js?v=4"></script>
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
   <header>
@@ -32,8 +32,9 @@
         <button type="button" data-location="40.02,-105.3">Boulder</button>
         <button type="button" data-location="46.575,8">Swiss Alps</button>
         <button type="button" data-location="-45.03,168.66">Queenstown</button>
-        <button type="button" id="locate">Near me</button>
+        <button type="button" id="locate" aria-describedby="nearby-help">Near me</button>
       </div>
+      <p id="nearby-help">Near me searches about 5 km around your location.</p>
       <button type="button" id="search" class="primary" disabled>Search this map area</button>
       <label for="filter">Filter results by trail name</label>
       <input id="filter" type="search" placeholder="Trail name or reference" disabled>

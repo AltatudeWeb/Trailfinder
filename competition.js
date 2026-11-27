@@ -46,6 +46,7 @@ function updateScore() {
   get("points").textContent = completed.size * pointsPerTrail;
   get("score-label").textContent = user ? "competition points" : "points on this device";
   if (!selectedTrail) return;
+  get("complete").hidden = Boolean(selectedTrail.isWay);
   const logged = completed.has(selectedTrail.id);
   get("complete").disabled = logged;
   get("complete").textContent = logged ? "Trail logged · +100 pts" : "Log completed trail · +100 pts";
@@ -57,7 +58,7 @@ function showTrail(trail) {
   get("trail-region").textContent = trail.region;
   get("trail-description").textContent = trail.description;
   get("trail-source").href = trail.url;
-  get("trail-status").textContent = "";
+  get("trail-status").textContent = trail.isWay ? "Points are available for complete routes." : "";
   const visual = get("trail-visual");
   visual.replaceChildren();
   if (trail.image) {

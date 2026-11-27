@@ -19,6 +19,6 @@ Each distinct trail ID earns 100 points. Completions are self-reported. The data
 
 ## Data coverage
 
-The app queries OpenStreetMap's public Overpass API for hiking and walking route relations in the visible area. Route drawing is limited to the searched area and can include ways that cross its edges. Unmapped trails and paths without a route relation are outside this app's coverage. Map tiles and trail results require internet access. The public API can rate-limit or time out, so a busy deployment needs its own trail-data service.
+The app queries OpenStreetMap's public Overpass API for hiking and walking routes, paths, footways, and tracks. **Near me** uses browser location permission and requests a search within about 5 km of a rounded location. Users can also search the visible map area. Route drawing can include ways that cross the search area's edges. Paths marked private and mapped sidewalks are excluded. Results reflect available mapping, and route segments do not earn competition points. Map tiles and trail results require internet access. The public API can rate-limit or time out, so a busy deployment needs its own trail-data service.
 
 OpenStreetMap data is available under the [Open Database License](https://www.openstreetmap.org/copyright). App source can be stored on GitHub. The app reads trail records on demand from OpenStreetMap.
