@@ -11,6 +11,14 @@ function addTrailButton(trail, onSelect = () => {}) {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = trail.name;
+  button.className = "trail-card";
+  if (trail.image) {
+    const photo = document.createElement("img");
+    photo.src = trail.image;
+    photo.alt = "";
+    photo.loading = "lazy";
+    button.prepend(photo);
+  }
   const region = document.createElement("small");
   region.textContent = trail.region;
   button.append(region);
@@ -41,6 +49,19 @@ function initialize() {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
   }).addTo(map);
   const lines = L.layerGroup().addTo(map);
+  for (const trail of featuredTrails) {
+    const marker = L.circleMarker(trail.center, {
+      radius: 9, color: "#fff", weight: 3, fillColor: "#bd480c", fillOpacity: 1
+    }).addTo(map);
+    const label = document.createElement("button");
+    label.type = "button";
+    label.className = "map-trail-label";
+    label.textContent = trail.name;
+    L.DomEvent.disableClickPropagation(label);
+    label.addEventListener("click", () => showTrail(trail));
+    marker.bindTooltip(label, { permanent: true, direction: "top", offset: [0, -10], className: "trail-tooltip", interactive: true });
+    marker.on("click", () => showTrail(trail));
+  }
   let trails = [];
   let request;
 
@@ -51,9 +72,10 @@ function initialize() {
     results.replaceChildren();
 
     for (const trail of matches) {
-      const route = L.polyline(trail.segments, { color: "#17664a", weight: 4 }).addTo(lines);
+      L.polyline(trail.segments, { color: "#fff", weight: 10, opacity: 1, interactive: false }).addTo(lines);
+      const route = L.polyline(trail.segments, { color: "#a93c08", weight: 6, opacity: 1 }).addTo(lines);
       route.on("click", () => showTrail(trail));
-      addTrailButton(trail);
+      addTrailButton(trail, () => map.fitBounds(route.getBounds(), { padding: [36, 36], maxZoom: 16 }));
     }
 
     statusMessage.textContent = trails.length

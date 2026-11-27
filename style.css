@@ -31,6 +31,11 @@ input { width: 100%; }
 #results li { margin: .5rem 0; }
 #results button { width: 100%; text-align: left; }
 #results small { display: block; color: #42584f; }
+#results .trail-card { min-height: 3.65rem; padding: .65rem .8rem; font-weight: 750; border-left: 4px solid #a93c08; }
+.trail-card small { font-weight: 500; }
+.trail-card img { float: left; width: 4rem; height: 3rem; object-fit: cover; margin-right: .75rem; border-radius: .35rem; }
+.leaflet-tooltip.trail-tooltip { padding: 0; border: 0; background: #fff; border-radius: .4rem; }
+.map-trail-label { font-size: .875rem; font-weight: 750; padding: .25rem .5rem; border-color: #bd480c; border-radius: .4rem; }
 dialog { width: min(34rem, calc(100% - 2rem)); max-height: 90dvh; border: 0; border-radius: 1rem; padding: 0; color: inherit; background: #f6f8f4; }
 dialog::backdrop { background: #102a21b3; }
 .dialog-body { padding: 2rem; }
@@ -45,5 +50,5 @@ footer { padding: .65rem 5vw; font-size: .875rem; }
 a { color: #23523e; }
 @media (max-width: 680px) {
   main { grid-template-columns: 1fr; height: auto; }
-  #map { grid-row: 1; min-height: 43vh; }
+  #map { min-height: 48vh; }
 }
