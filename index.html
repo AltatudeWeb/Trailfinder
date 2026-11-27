@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore hiking and walking routes mapped by OpenStreetMap contributors worldwide.">
+  <title>Trail Atlas — Explore hiking trails</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">▲</span><h1>Trail Atlas</h1></header>
+  <main>
+    <aside aria-labelledby="explore">
+      <h2 id="explore">Find your next trail</h2>
+      <p>Choose a starting area or pan the map anywhere in the world. Zoom in to search for mapped hiking and walking routes.</p>
+      <div class="regions" aria-label="Starting areas">
+        <button type="button" data-location="40.02,-105.3">Boulder</button>
+        <button type="button" data-location="46.575,8">Swiss Alps</button>
+        <button type="button" data-location="-45.03,168.66">Queenstown</button>
+        <button type="button" id="locate">Near me</button>
+      </div>
+      <button type="button" id="search" class="primary" disabled>Search this map area</button>
+      <label for="filter">Filter results by trail name</label>
+      <input id="filter" type="search" placeholder="Trail name or reference" disabled>
+      <p id="status" role="status">Loading map…</p>
+      <ul id="results" aria-label="Mapped trails"></ul>
+    </aside>
+    <section id="map" aria-label="World trail map"></section>
+  </main>
+  <footer>Map and trail data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Coverage varies by region.</footer>
+</body>
+</html>
