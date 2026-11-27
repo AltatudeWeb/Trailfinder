@@ -1,2 +1,24 @@
 # Trailfinder
-to help you find the perfect train for you and your freinds.
+
+Find a trail to hike with your friends.
+
+Trail Atlas is a static web app for exploring mapped hiking and walking routes worldwide. Open `index.html` in a browser with internet access. Pick a starting area or move the map, then select **Search this map area**.
+
+## GitHub Pages
+
+Publish the repository root through **Settings → Pages**. For Trailfinder, the public address is https://altatudeweb.github.io/Trailfinder/.
+
+## Enable sign-in and shared rankings
+
+1. Create a Supabase project and run `competition.sql` once in its SQL Editor.
+2. In **Authentication → URL Configuration**, set the site URL and add the exact GitHub Pages URL, including the trailing slash, to the allowed redirects. Enable email sign-in and configure a custom SMTP provider for public sign-ups.
+3. Set `projectUrl` and `publishableKey` in `competition.js` using the project URL and public publishable key. Keep service-role and secret keys out of the repository.
+4. Deploy, sign in with two email accounts, and confirm each account can set a display name and see both users on the leaderboard after logging a trail.
+
+Each distinct trail ID earns 100 points. Completions are self-reported. The database prevents duplicate claims for the same account and trail ID. Guests can save device-local completions, which stay separate from the shared competition. Only display names and scores are exposed on the public leaderboard.
+
+## Data coverage
+
+The app queries OpenStreetMap's public Overpass API for hiking and walking route relations in the visible area. Route drawing is limited to the searched area and can include ways that cross its edges. Unmapped trails and paths without a route relation are outside this app's coverage. Map tiles and trail results require internet access. The public API can rate-limit or time out, so a busy deployment needs its own trail-data service.
+
+OpenStreetMap data is available under the [Open Database License](https://www.openstreetmap.org/copyright). App source can be stored on GitHub. The app reads trail records on demand from OpenStreetMap.

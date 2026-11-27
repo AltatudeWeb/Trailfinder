@@ -6,8 +6,33 @@ const filter = document.querySelector("#filter");
 const results = document.querySelector("#results");
 const minimumZoom = 12;
 
+function addTrailButton(trail, onSelect = () => {}) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = trail.name;
+  const region = document.createElement("small");
+  region.textContent = trail.region;
+  button.append(region);
+  button.addEventListener("click", () => {
+    onSelect();
+    showTrail(trail);
+  });
+  item.append(button);
+  results.append(item);
+}
+
+function showFeatured(map) {
+  for (const trail of featuredTrails) {
+    addTrailButton(trail, () => map?.setView(trail.center, 14));
+  }
+}
+
 if (window.L) initialize();
-else statusMessage.textContent = "The map library could not load. Check your connection and reload.";
+else {
+  statusMessage.textContent = "Map unavailable. Explore featured trails below.";
+  showFeatured();
+}
 
 function initialize() {
   const map = L.map("map", { worldCopyJump: true }).setView([40.02, -105.3], minimumZoom);
@@ -27,25 +52,14 @@ function initialize() {
 
     for (const trail of matches) {
       const route = L.polyline(trail.segments, { color: "#17664a", weight: 4 }).addTo(lines);
-      const title = document.createElement("a");
-      title.textContent = trail.name;
-      title.href = trail.url;
-      title.target = "_blank";
-      title.rel = "noopener noreferrer";
-      route.bindPopup(title);
-
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = trail.name;
-      button.addEventListener("click", () => route.openPopup());
-      item.append(button);
-      results.append(item);
+      route.on("click", () => showTrail(trail));
+      addTrailButton(trail);
     }
 
     statusMessage.textContent = trails.length
       ? `${matches.length} of ${trails.length} routes shown for the last searched area.`
-      : "No mapped hiking or walking routes were found in this area.";
+      : "No mapped hiking or walking routes were found in this area. Explore featured trails below.";
+    if (!trails.length) showFeatured(map);
   }
 
   map.on("zoomend", () => {
@@ -78,7 +92,7 @@ function initialize() {
     statusMessage.textContent = "Looking for trails…";
 
     try {
-      const response = await fetch("https://overpass-api.de/api/interpreter?" + new URLSearchParams({ data: query }), {
+      const response = await fetch("https://overpass.private.coffee/api/interpreter?" + new URLSearchParams({ data: query }), {
         signal: request.signal
       });
       if (!response.ok) throw new Error(`Overpass returned ${response.status}`);
@@ -90,7 +104,7 @@ function initialize() {
     } catch {
       statusMessage.textContent = trails.length
         ? "The trail service is unavailable. Previous results are still shown."
-        : "The trail service is unavailable. Try again in a moment or zoom in further.";
+        : "The trail service is unavailable. You can still explore the featured trails below.";
     } finally {
       clearTimeout(timeout);
       request = undefined;
@@ -99,7 +113,8 @@ function initialize() {
     }
   });
   search.disabled = false;
-  statusMessage.textContent = "Search this map area to load trails.";
+  statusMessage.textContent = "Featured trails. Search the visible map for more.";
+  showFeatured(map);
 }
 
 function toTrail(element) {
@@ -118,7 +133,14 @@ function toTrail(element) {
     if (segment.length > 1) segments.push(segment);
   }
   return {
+    id: `osm:${element.id}`,
     name: element.tags?.name || element.tags?.ref || "Unnamed route",
+    region: element.tags?.route === "foot" ? "Mapped walking route" : "Mapped hiking route",
+    description: element.tags?.description || [
+      "This OpenStreetMap route preview shows the section in the searched area.",
+      element.tags?.distance ? `Mapped distance: ${element.tags.distance}.` : "",
+      element.tags?.operator ? `Route operator: ${element.tags.operator}.` : ""
+    ].filter(Boolean).join(" "),
     url: `https://www.openstreetmap.org/relation/${element.id}`,
     segments
   };

@@ -1,10 +1,19 @@
 :root { font: 100%/1.5 system-ui, sans-serif; color: #172d27; background: #f6f8f4; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-header { display: flex; align-items: center; gap: .75rem; padding: 1rem 5vw; background: #15352c; color: #fff; }
-h1 { margin: 0; font-size: 1.4rem; letter-spacing: -.03em; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: 1rem 5vw; background: #15352c; color: #fff; }
+.brand { color: white; font-size: 1.3rem; font-weight: 750; text-decoration: none; }
+nav { display: flex; gap: .5rem; }
+nav button { background: transparent; color: white; border-color: #6f897e; }
+nav button:last-child { background: #dbed9e; color: #15352c; }
+h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.065em; line-height: 1; }
 .mark { color: #dbed9e; }
-main { display: grid; grid-template-columns: minmax(19rem, 25rem) 1fr; min-height: 34rem; height: calc(100dvh - 7rem); }
+.hero { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between; padding: 2.25rem 5vw; background: #e4eedc; }
+.hero p { margin-bottom: 0; }
+.score { display: grid; min-width: 10rem; padding: .65rem 1rem; border-left: 2px solid #7da089; }
+.score strong { font-size: 2.2rem; line-height: 1.15; }
+.score span { font-size: .875rem; }
+main { display: grid; grid-template-columns: minmax(19rem, 25rem) 1fr; min-height: 32rem; height: max(32rem, 64dvh); }
 aside { padding: clamp(1.1rem, 3vw, 2rem); overflow: auto; }
 h2 { font-size: clamp(2rem, 3vw, 2.75rem); letter-spacing: -.06em; line-height: 1.05; margin: .35rem 0 1rem; }
 aside p { color: #42584f; }
@@ -21,6 +30,17 @@ input { width: 100%; }
 #results { list-style: none; padding: 0; }
 #results li { margin: .5rem 0; }
 #results button { width: 100%; text-align: left; }
+#results small { display: block; color: #42584f; }
+dialog { width: min(34rem, calc(100% - 2rem)); max-height: 90dvh; border: 0; border-radius: 1rem; padding: 0; color: inherit; background: #f6f8f4; }
+dialog::backdrop { background: #102a21b3; }
+.dialog-body { padding: 2rem; }
+.close { position: absolute; z-index: 1; top: .6rem; right: .6rem; }
+.close button { padding: .15rem .65rem; font-size: 1.3rem; }
+.eyebrow { color: #42584f; font-size: .875rem; font-weight: 700; margin: 0 0 .55rem; }
+#trail-visual img, #trail-visual canvas { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+#trail-visual a { display: inline-block; padding: .3rem 2rem; font-size: .875rem; }
+.dialog-body .primary { margin: 1rem 0 0; }
+#leaderboard li { padding: .5rem; border-bottom: 1px solid #d3dfd4; }
 footer { padding: .65rem 5vw; font-size: .875rem; }
 a { color: #23523e; }
 @media (max-width: 680px) {
